@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4">My Created Courses</h2>
+
+{% if courses %}
+
+    {% for course in courses %}
+    <div class="card shadow-sm p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center">
+            
+            <div>
+                <h4>{{ course.title }}</h4>
+                <p class="mb-1 text-muted">
+                    Price: ₹{{ course.price }}
+                </p>
+                <small class="text-secondary">
+                    Created: {{ course.created_at|date:"M d, Y" }}
+                </small>
+            </div>
+
+            <div class="text-end">
+                <a href="/course/{{ course.id }}/" 
+                   class="btn btn-primary btn-sm mb-2">
+                   View
+                </a>
+
+                <p class="mb-0">
+                    Enrollments: 
+                    {{ course.enrollment_set.count }}
+                </p>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+
+{% else %}
+    <div class="alert alert-info">
+        You haven’t created any courses yet.
+    </div>
+{% endif %}
+
+{% endblock %}

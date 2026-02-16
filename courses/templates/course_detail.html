@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="mb-3">{{ course.title }}</h2>
+    <p>{{ course.description }}</p>
+
+    <hr>
+
+    {% if enrolled %}
+
+        {% if not enrollment.paid %}
+            <div class="alert alert-warning">
+                You are enrolled but payment is pending.
+            </div>
+            <a href="/pay/{{ course.id }}/" class="btn btn-warning mb-3">Pay Now</a>
+        {% else %}
+
+            <!-- Responsive Video -->
+            <div class="ratio ratio-16x9 mb-3">
+                <iframe src="{{ course.video_url }}" allowfullscreen></iframe>
+            </div>
+
+            <!-- Progress Bar -->
+           
+
+            <!-- Mark Complete -->
+            <a href="/complete/{{ course.id }}/" 
+               class="btn btn-success mb-3">
+               Mark Complete
+            </a>
+
+            <hr>
+
+            <!-- Rating Form -->
+            <h5>Rate this Course</h5>
+            <form method="post" action="/rate/{{ course.id }}/">
+                {% csrf_token %}
+
+                <label>Stars (1-5)</label>
+                <input type="number" 
+                       name="stars" 
+                       min="1" max="5" 
+                       class="form-control mb-2" required>
+
+                <label>Review</label>
+                <textarea name="review" 
+                          class="form-control mb-2" 
+                          required></textarea>
+
+                <button class="btn btn-warning">Submit Rating</button>
+            </form>
+
+        {% endif %}
+
+    {% else %}
+        <div class="text-center mt-4">
+            <h5>Price: ₹{{ course.price }}</h5>
+            <a href="/enroll/{{ course.id }}/" 
+               class="btn btn-primary btn-lg">
+               Enroll Now
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

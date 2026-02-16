@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow p-4">
+
+            <h3 class="text-center mb-3">Create Account</h3>
+
+            {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label>Username</label>
+                <input name="username" class="form-control" 
+                       placeholder="Enter username" required>
+                <br>
+
+                <label>Password</label>
+                <input name="password" type="password" 
+                       class="form-control" 
+                       placeholder="Enter password" required>
+                <br>
+
+                <label>Confirm Password</label>
+                <input name="confirm_password" type="password" 
+                       class="form-control" 
+                       placeholder="Confirm password" required>
+                <br>
+
+                <label>Select Role</label>
+                <select name="role" class="form-control" required>
+                    <option value="student">Student</option>
+                    <option value="instructor">Instructor</option>
+                </select>
+                <br>
+
+                <button class="btn btn-success w-100">Register</button>
+            </form>
+
+            <p class="text-center mt-3">
+                Already have an account?
+                <a href="/login/">Login</a>
+            </p>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

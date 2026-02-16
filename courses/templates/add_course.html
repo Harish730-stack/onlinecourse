@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <h2 class="mb-4">Add Course</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Course Title</label>
+        <input name="title" class="form-control" required>
+        <br>
+
+        <label>Description</label>
+        <textarea name="description" class="form-control" required></textarea>
+        <br>
+
+        <label>YouTube Embed Link</label>
+        <input name="video_url" class="form-control" required>
+        <br>
+
+        <label>Price</label>
+        <input name="price" type="number" class="form-control" required>
+        <br>
+
+        <button class="btn btn-success">Add Course</button>
+    </form>
+</div>
+
+{% endblock %}
